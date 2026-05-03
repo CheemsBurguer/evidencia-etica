@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Blog Académico — Ética y Ciudadanía | Módulo 3</title>
+<style>
+  :root {
+    --primary: #1a3a5c;
+    --accent: #2a7fd4;
+    --accent2: #0f9e75;
+    --accent3: #d45a2a;
+    --accent4: #8a4ab7;
+    --accent5: #c44b7a;
+    --light: #f4f7fb;
+    --card: #ffffff;
+    --text: #1e2535;
+    --muted: #5a6478;
+    --border: #dce3ef;
+    --tag-bg: #e8f0fb;
+    --tag-color: #1a4080;
+    --hero-grad: linear-gradient(135deg, #0d2240 0%, #1a4a7a 50%, #0d6e56 100%);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Segoe UI', system-ui, sans-serif; background: var(--light); color: var(--text); line-height: 1.7; }
+
+  /* NAV */
+  nav {
+    background: var(--primary);
+    position: sticky; top: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 2rem; height: 58px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.18);
+  }
+  .nav-brand { color: #fff; font-weight: 700; font-size: 1rem; letter-spacing: 0.5px; }
+  .nav-brand span { color: #7dd3b8; }
+  .nav-links { display: flex; gap: 0.3rem; }
+  .nav-links a {
+    color: rgba(255,255,255,0.75); text-decoration: none;
+    font-size: 0.82rem; padding: 6px 12px; border-radius: 6px;
+    transition: background 0.2s, color 0.2s;
+  }
+  .nav-links a:hover { background: rgba(255,255,255,0.12); color: #fff; }
+
+  /* HERO */
+  .hero {
+    background: var(--hero-grad);
+    padding: 5rem 2rem 4rem;
+    text-align: center;
+    position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  }
+  .hero-badge {
+    display: inline-block;
+    background: rgba(125,211,184,0.2);
+    border: 1px solid rgba(125,211,184,0.4);
+    color: #7dd3b8;
+    font-size: 0.78rem; font-weight: 600; letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 5px 16px; border-radius: 20px; margin-bottom: 1.2rem;
+  }
+  .hero h1 { color: #fff; font-size: 2.6rem; font-weight: 700; line-height: 1.2; margin-bottom: 0.8rem; }
+  .hero h1 span { color: #7dd3b8; }
+  .hero p { color: rgba(255,255,255,0.78); font-size: 1.1rem; max-width: 600px; margin: 0 auto 1.8rem; }
+  .hero-pills { display: flex; flex-wrap: wrap; gap: 0.6rem; justify-content: center; }
+  .pill {
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.2);
+    color: #fff; font-size: 0.8rem;
+    padding: 5px 14px; border-radius: 20px;
+    cursor: pointer; transition: background 0.2s;
+    text-decoration: none;
+  }
+  .pill:hover { background: rgba(255,255,255,0.2); }
+
+  /* LAYOUT */
+  .container { max-width: 1100px; margin: 0 auto; padding: 0 1.5rem; }
+  main { padding: 3rem 0; }
+
+  /* SECTION LABELS */
+  .section-header { text-align: center; margin-bottom: 2.5rem; }
+  .section-label {
+    display: inline-block;
+    font-size: 0.75rem; font-weight: 700; letter-spacing: 2px;
+    text-transform: uppercase; color: var(--accent);
+    margin-bottom: 0.5rem;
+  }
+  .section-header h2 { font-size: 1.8rem; color: var(--primary); font-weight: 700; }
+  .section-header p { color: var(--muted); margin-top: 0.5rem; }
+
+  /* TOPIC CARDS */
+  .topics-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 1.5rem; margin-bottom: 3rem;
+  }
+  .topic-card {
+    background: var(--card);
+    border-radius: 14px;
+    border: 1px solid var(--border);
+    overflow: hidden;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .topic-card:hover { transform: translateY(-4px); box-shadow: 0 8px 30px rgba(0,0,0,0.10); }
+  .card-top {
+    padding: 1.4rem 1.4rem 0.8rem;
+    display: flex; align-items: flex-start; gap: 1rem;
+  }
+  .card-icon {
+    width: 46px; height: 46px; border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.3rem; flex-shrink: 0;
+  }
+  .card-meta { flex: 1; }
+  .card-num { font-size: 0.72rem; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 3px; }
+  .card-title { font-size: 1.05rem; font-weight: 700; color: var(--primary); line-height: 1.3; }
+  .card-body { padding: 0 1.4rem 1rem; }
+  .card-body p { font-size: 0.91rem; color: var(--muted); margin-bottom: 0.9rem; line-height: 1.6; }
+
+  /* DETAIL SECTIONS (expanded) */
+  .topic-section { margin-bottom: 3rem; scroll-margin-top: 70px; }
+  .topic-section-inner {
+    background: var(--card);
+    border-radius: 16px;
+    border: 1px solid var(--border);
+    overflow: hidden;
+  }
+  .ts-header {
+    padding: 1.8rem 2rem 1.2rem;
+    display: flex; align-items: center; gap: 1.2rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .ts-icon {
+    width: 52px; height: 52px; border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.5rem; flex-shrink: 0;
+  }
+  .ts-header h3 { font-size: 1.35rem; font-weight: 700; color: var(--primary); }
+  .ts-header .ts-sub { font-size: 0.85rem; color: var(--muted); margin-top: 2px; }
+  .ts-body { padding: 1.6rem 2rem; }
+  .ts-body h4 { font-size: 0.78rem; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: var(--muted); margin: 1.4rem 0 0.6rem; }
+  .ts-body h4:first-child { margin-top: 0; }
+  .ts-body p { font-size: 0.95rem; color: #3a4155; line-height: 1.75; margin-bottom: 0.7rem; }
+
+  /* RESOURCE LINKS */
+  .resources { display: flex; flex-direction: column; gap: 0.5rem; margin-top: 0.5rem; }
+  .res-link {
+    display: flex; align-items: center; gap: 0.7rem;
+    padding: 0.65rem 0.9rem;
+    background: var(--light);
+    border-radius: 9px;
+    border: 1px solid var(--border);
+    text-decoration: none;
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .res-link:hover { background: #e8f0fb; border-color: var(--accent); }
+  .res-link .res-icon { width: 30px; height: 30px; border-radius: 7px; display: flex; align-items: center; justify-content: center; font-size: 0.9rem; flex-shrink: 0; }
+  .res-link .res-text { flex: 1; }
+  .res-link .res-title { font-size: 0.88rem; font-weight: 600; color: var(--primary); }
+  .res-link .res-type { font-size: 0.75rem; color: var(--muted); }
+  .res-link .res-arrow { color: var(--muted); font-size: 0.8rem; }
+
+  /* EXAMPLE BOX */
+  .example-box {
+    background: linear-gradient(135deg, #f0f7ff, #e8faf4);
+    border-left: 4px solid var(--accent2);
+    border-radius: 0 10px 10px 0;
+    padding: 1rem 1.2rem;
+    margin-top: 0.5rem;
+  }
+  .example-box .ex-label { font-size: 0.72rem; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--accent2); margin-bottom: 0.4rem; }
+  .example-box p { font-size: 0.91rem; color: #2a4a3a; margin: 0; }
+
+  /* JUSTIFICATION */
+  .justif-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1rem; margin-top: 1.5rem;
+  }
+  .justif-card {
+    background: var(--card);
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    padding: 1.2rem;
+  }
+  .justif-card .j-num { font-size: 2rem; font-weight: 800; line-height: 1; margin-bottom: 0.4rem; opacity: 0.15; }
+  .justif-card h4 { font-size: 0.92rem; font-weight: 700; color: var(--primary); margin-bottom: 0.5rem; }
+  .justif-card p { font-size: 0.87rem; color: var(--muted); line-height: 1.6; }
+
+  /* CONCLUSIONS */
+  .conclusions-section {
+    background: linear-gradient(135deg, #0d2240, #1a4a7a);
+    border-radius: 16px;
+    padding: 2.5rem;
+    margin-bottom: 3rem;
+    color: #fff;
+  }
+  .conclusions-section h3 { font-size: 1.4rem; margin-bottom: 1.2rem; color: #fff; }
+  .conclusion-list { display: flex; flex-direction: column; gap: 1rem; }
+  .concl-item { display: flex; gap: 1rem; align-items: flex-start; }
+  .concl-dot { width: 8px; height: 8px; border-radius: 50%; background: #7dd3b8; margin-top: 8px; flex-shrink: 0; }
+  .concl-item p { font-size: 0.95rem; color: rgba(255,255,255,0.85); line-height: 1.7; }
+
+  /* REFLECTION */
+  .reflection-section {
+    background: var(--card);
+    border-radius: 16px;
+    border: 1px solid var(--border);
+    padding: 2.5rem;
+    margin-bottom: 3rem;
+  }
+  .reflection-section h3 { font-size: 1.35rem; color: var(--primary); margin-bottom: 1.2rem; display: flex; align-items: center; gap: 0.7rem; }
+  .reflection-section p { font-size: 0.95rem; color: #3a4155; line-height: 1.8; margin-bottom: 0.9rem; }
+
+  /* REFERENCES */
+  .refs-section {
+    background: var(--card);
+    border-radius: 16px;
+    border: 1px solid var(--border);
+    padding: 2rem 2.5rem;
+    margin-bottom: 3rem;
+  }
+  .refs-section h3 { font-size: 1.2rem; color: var(--primary); margin-bottom: 1.2rem; }
+  .ref-item { font-size: 0.85rem; color: var(--muted); padding: 0.6rem 0; border-bottom: 1px solid var(--border); line-height: 1.6; padding-left: 1.5rem; text-indent: -1.5rem; }
+  .ref-item:last-child { border-bottom: none; }
+
+  /* DIVIDER */
+  .divider { height: 1px; background: var(--border); margin: 2.5rem 0; }
+
+  /* FOOTER */
+  footer {
+    background: var(--primary);
+    color: rgba(255,255,255,0.6);
+    text-align: center;
+    padding: 1.5rem;
+    font-size: 0.82rem;
+  }
+  footer span { color: #7dd3b8; }
+
+  /* SMOOTH SCROLL */
+  html { scroll-behavior: smooth; }
+
+  @media (max-width: 600px) {
+    .hero h1 { font-size: 1.8rem; }
+    nav { padding: 0 1rem; }
+    .nav-links { display: none; }
+    .ts-body { padding: 1.2rem; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-brand">Blog Académico <span>| Ética y Ciudadanía</span></div>
+  <div class="nav-links">
+    <a href="#subtemas">Subtemas</a>
+    <a href="#justificacion">Justificación</a>
+    <a href="#conclusiones">Conclusiones</a>
+    <a href="#reflexion">Reflexión</a>
+    <a href="#referencias">Referencias</a>
+  </div>
+</nav>
+
+<div class="hero">
+  <div class="hero-badge">Módulo 3 · Ética y Ciudadanía</div>
+  <h1>Blog Académico <span>Creativo</span></h1>
+  <p>Explora los cinco subtemas esenciales del Módulo 3 a través de investigación documental, recursos audiovisuales y reflexiones críticas.</p>
+  <div class="hero-pills">
+    <a href="#t1" class="pill">Ética Personal y Profesional</a>
+    <a href="#t2" class="pill">Derechos Humanos</a>
+    <a href="#t3" class="pill">Ciudadanía Digital</a>
+    <a href="#t4" class="pill">Responsabilidad Social</a>
+    <a href="#t5" class="pill">Diversidad e Inclusión</a>
+  </div>
+</div>
+
+<main>
+<div class="container">
+
+  <!-- OVERVIEW CARDS -->
+  <section id="subtemas">
+    <div class="section-header">
+      <div class="section-label">Contenidos</div>
+      <h2>Los cinco subtemas esenciales</h2>
+      <p>Seleccionados por su relevancia para el aprendizaje significativo en ética y ciudadanía.</p>
+    </div>
+
+    <div class="topics-grid">
+
+      <div class="topic-card">
+        <div class="card-top">
+          <div class="card-icon" style="background:#e8f0fb;">🧭</div>
+          <div class="card-meta">
+            <div class="card-num" style="color:#2a7fd4;">Subtema 01</div>
+            <div class="card-title">Ética Personal y Profesional</div>
+          </div>
+        </div>
+        <div class="card-body">
+          <p>La ética como disposición interior que orienta nuestras decisiones con integridad, honestidad y prudencia, tanto en la vida personal como en el entorno laboral.</p>
+          <a href="#t1" class="pill" style="font-size:0.78rem;color:#2a7fd4;border-color:rgba(42,127,212,0.3);background:rgba(42,127,212,0.07);">Explorar →</a>
+        </div>
+      </div>
+
+      <div class="topic-card">
+        <div class="card-top">
+          <div class="card-icon" style="background:#e8faf4;">⚖️</div>
+          <div class="card-meta">
+            <div class="card-num" style="color:#0f9e75;">Subtema 02</div>
+            <div class="card-title">Derechos Humanos y Dignidad</div>
+          </div>
+        </div>
+        <div class="card-body">
+          <p>El marco normativo universal que protege la dignidad intrínseca de cada persona, sin distinción alguna, y las obligaciones éticas que de él se derivan.</p>
+          <a href="#t2" class="pill" style="font-size:0.78rem;color:#0f9e75;border-color:rgba(15,158,117,0.3);background:rgba(15,158,117,0.07);">Explorar →</a>
+        </div>
+      </div>
+
+      <div class="topic-card">
+        <div class="card-top">
+          <div class="card-icon" style="background:#fdf0e8;">💻</div>
+          <div class="card-meta">
+            <div class="card-num" style="color:#d45a2a;">Subtema 03</div>
+            <div class="card-title">Ciudadanía Digital y Tecnología</div>
+          </div>
+        </div>
+        <div class="card-body">
+          <p>Normas de comportamiento responsable en entornos digitales: privacidad, seguridad, comunicación ética y prevención del ciberacoso y la desinformación.</p>
+          <a href="#t3" class="pill" style="font-size:0.78rem;color:#d45a2a;border-color:rgba(212,90,42,0.3);background:rgba(212,90,42,0.07);">Explorar →</a>
+        </div>
+      </div>
+
+      <div class="topic-card">
+        <div class="card-top">
+          <div class="card-icon" style="background:#f2ebfb;">🤝</div>
+          <div class="card-meta">
+            <div class="card-num" style="color:#8a4ab7;">Subtema 04</div>
+            <div class="card-title">Responsabilidad Social</div>
+          </div>
+        </div>
+        <div class="card-body">
+          <p>La obligación moral de individuos, empresas e instituciones de contribuir al bienestar colectivo más allá de sus intereses particulares y sus consecuencias éticas.</p>
+          <a href="#t4" class="pill" style="font-size:0.78rem;color:#8a4ab7;border-color:rgba(138,74,183,0.3);background:rgba(138,74,183,0.07);">Explorar →</a>
+        </div>
+      </div>
+
+      <div class="topic-card">
+        <div class="card-top">
+          <div class="card-icon" style="background:#fbe8f1;">🌍</div>
+          <div class="card-meta">
+            <div class="card-num" style="color:#c44b7a;">Subtema 05</div>
+            <div class="card-title">Tolerancia, Diversidad e Inclusión</div>
+          </div>
+        </div>
+        <div class="card-body">
+          <p>El reconocimiento genuino del valor de la diferencia como enriquecimiento colectivo, y las políticas éticas que garantizan la participación plena de todas las personas.</p>
+          <a href="#t5" class="pill" style="font-size:0.78rem;color:#c44b7a;border-color:rgba(196,75,122,0.3);background:rgba(196,75,122,0.07);">Explorar →</a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- SUBTEMA 1 -->
+  <section class="topic-section" id="t1">
+    <div class="topic-section-inner">
+      <div class="ts-header" style="background:linear-gradient(135deg,#f0f5ff,#e6f0fb);">
+        <div class="ts-icon" style="background:#2a7fd4;color:#fff;font-size:1.4rem;">🧭</div>
+        <div>
+          <h3>Ética Personal y Profesional</h3>
+          <div class="ts-sub">Subtema 1 · Módulo 3</div>
+        </div>
+      </div>
+      <div class="ts-body">
+        <h4>Investigación Documental</h4>
+        <p>La ética personal y profesional constituye el fundamento del comportamiento humano en todos los ámbitos de la vida. Según <strong>Cortina (2013)</strong>, la ética es la disciplina filosófica que estudia la moral, entendida como el conjunto de normas, valores y costumbres que guían la conducta humana hacia el bien común. En el entorno profesional, esta dimensión se traduce en la integridad, la responsabilidad y el respeto hacia los demás actores del sistema laboral.</p>
+        <p><strong>Camps (2011)</strong> sostiene que la ética profesional no puede reducirse a códigos deontológicos, sino que debe integrarse como una disposición interior del individuo que orienta sus decisiones incluso cuando no existe supervisión externa. Esto implica el desarrollo de virtudes como la honestidad, la prudencia y la justicia como hábitos permanentes de actuación.</p>
+        <p>La <strong>UNESCO (2019)</strong> enfatiza que la formación en ética personal y profesional es indispensable en la educación superior, ya que prepara a los individuos para enfrentar dilemas morales complejos en contextos de diversidad cultural, tecnológica y económica.</p>
+
+        <h4>Recursos Complementarios</h4>
+        <div class="resources">
+          <a href="https://www.youtube.com/watch?v=8rSMCPH6GbA" target="_blank" class="res-link">
+            <div class="res-icon" style="background:#ffe0e0;">▶️</div>
+            <div class="res-text">
+              <div class="res-title">¿Qué es la ética profesional? — Canal Filosofía y Vida</div>
+              <div class="res-type">Video · YouTube</div>
+            </div>
+            <div class="res-arrow">↗</div>
+          </a>
+          <a href="https://www.filosofia.org/aut/002.htm" target="_blank" class="res-link">
+            <div class="res-icon" style="background:#e0f0ff;">📄</div>
+            <div class="res-text">
+              <div class="res-title">Ética profesional y virtud — Biblioteca Filosófica</div>
+              <div class="res-type">Artículo académico</div>
+            </div>
+            <div class="res-arrow">↗</div>
+          </a>
+          <a href="https://kahoot.com/" target="_blank" class="res-link">
+            <div class="res-icon" style="background:#e8ffe0;">🎮</div>
+            <div class="res-text">
+              <div class="res-title">Quiz interactivo: Dilemas éticos — Kahoot</div>
+              <div class="res-type">Actividad lúdica</div>
+            </div>
+            <div class="res-arrow">↗</div>
+          </a>
+        </div>
+
+        <h4>Ejemplo de Aplicación</h4>
+        <div class="example-box">
+          <div class="ex-label">Caso práctico</div>
+          <p>Un médico que descubre que su jefe comete irregularidades en la prescripción de medicamentos enfrenta un dilema ético profesional. Aplicar la ética personal implica actuar con integridad y reportar la situación a las autoridades competentes, priorizando el bienestar de los pacientes sobre los intereses personales.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SUBTEMA 2 -->
+  <section class="topic-section" id="t2">
+    <div class="topic-section-inner">
+      <div class="ts-header" style="background:linear-gradient(135deg,#edfaf4,#e0f5ec);">
+        <div class="ts-icon" style="background:#0f9e75;color:#fff;font-size:1.4rem;">⚖️</div>
+        <div>
+          <h3>Derechos Humanos y Dignidad de la Persona</h3>
+          <div class="ts-sub">Subtema 2 · Módulo 3</div>
+        </div>
+      </div>
+      <div class="ts-body">
+        <h4>Investigación Documental</h4>
+        <p>Los derechos humanos son el conjunto de prerrogativas inherentes a toda persona. De acuerdo con la <strong>ONU (1948)</strong>, la Declaración Universal de los Derechos Humanos proclama que todos los seres humanos nacen libres e iguales en dignidad y derechos, condición que no puede ser negada por ningún Estado, institución o persona.</p>
+        <p><strong>Nikken (1994)</strong> señala que la noción de dignidad humana es el núcleo axiológico de los derechos humanos: no puede haber derechos sin reconocimiento de la dignidad intrínseca de cada persona. Esta dignidad no depende del mérito, posición social o capacidad, sino de la sola condición de ser humano.</p>
+        <p><strong>Peces-Barba (2004)</strong> argumenta que los derechos humanos han evolucionado en tres generaciones: los derechos civiles y políticos (1.ª), los derechos económicos, sociales y culturales (2.ª), y los derechos de solidaridad como el derecho al medio ambiente sano (3.ª).</p>
+
+        <h4>Recursos Complementarios</h4>
+        <div class="resources">
+          <a href="https://www.youtube.com/watch?v=oh3BbLk5UIQ" target="_blank" class="res-link">
+            <div class="res-icon" style="background:#ffe0e0;">▶️</div>
+            <div class="res-text">
+              <div class="res-title">Historia de los Derechos Humanos — Amnistía Internacional</div>
+              <div class="res-type">Video · YouTube</div>
+            </div>
+            <div class="res-arrow">↗</div>
+          </a>
+          <a href="https://www.un.org/es/about-us/universal-declaration-of-human-rights" target="_blank" class="res-link">
+            <div class="res-icon" style="background:#e0f0ff;">🌐</div>
+            <div class="res-text">
+              <div class="res-title">Las 30 garantías de la DUDH — ONU Oficial</div>
+              <div class="res-type">Sitio interactivo · ONU</div>
+            </div>
+            <div class="res-arrow">↗</div>
+          </a>
+          <a href="https://www.cerebriti.com/" target="_blank" class="res-link">
+            <div class="res-icon" style="background:#e8ffe0;">🎮</div>
+            <div class="res-text">
+              <div class="res-title">Quiz Derechos Humanos — Cerebriti</div>
+              <div class="res-type">Actividad lúdica</div>
+            </div>
+            <div class="res-arrow">↗</div>
+          </a>
+        </div>
+
+        <h4>Ejemplo de Aplicación</h4>
+        <div class="example-box" style="border-left-color: #0f9e75; background: linear-gradient(135deg,#f0fdf7,#e8faf4);">
+          <div class="ex-label" style="color:#0f9e75;">Caso práctico</div>
+          <p>En una empresa donde se niega el acceso a personas con discapacidad a ciertas áreas sin justificación técnica, se vulnera el derecho a la igualdad. Aplicar este marco implica revisar políticas, ajustar instalaciones y garantizar igualdad de oportunidades, reafirmando la dignidad de todos los colaboradores.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SUBTEMA 3 -->
+  <section class="topic-section" id="t3">
+    <div class="topic-section-inner">
+      <div class="ts-header" style="background:linear-gradient(135deg,#fff5f0,#fdf0e8);">
+        <div class="ts-icon" style="background:#d45a2a;color:#fff;font-size:1.4rem;">💻</div>
+        <div>
+          <h3>Ciudadanía Digital y Uso Ético de la Tecnología</h3>
+          <div class="ts-sub">Subtema 3 · Módulo 3</div>
+        </div>
+      </div>
+      <div class="ts-body">
+        <h4>Investigación Documental</h4>
+        <p><strong>Ribble (2011)</strong> define nueve elementos de la ciudadanía digital, entre los que destacan el acceso digital, la comunicación digital, la seguridad digital y la etiqueta digital. Estos elementos constituyen una guía integral para navegar de forma ética y segura en entornos virtuales.</p>
+        <p>Según <strong>Castells (2009)</strong>, la era de la información ha transformado radicalmente las estructuras de poder, comunicación y participación social. El uso ético de la tecnología implica no solo evitar conductas dañinas como el ciberacoso o la desinformación, sino también participar activamente en la construcción de entornos digitales inclusivos y seguros.</p>
+        <p>La <strong>Comisión Europea (2018)</strong> señala que la alfabetización digital y la ética en el uso de datos son competencias esenciales del siglo XXI, incluyendo conceptos como privacidad, consentimiento informado y responsabilidad algorítmica.</p>
+
+        <h4>Recursos Complementarios</h4>
+        <div class="resources">
+          <a href="https://www.youtube.com/watch?v=Fq6qPQvJ7Yk" target="_blank" class="res-link">
+            <div class="res-icon" style="background:#ffe0e0;">▶️</div>
+            <div class="res-text">
+              <div class="res-title">Ciudadanía Digital — Ministerio de Educación España</div>
+              <div class="res-type">Video · YouTube</div>
+            </div>
+            <div class="res-arrow">↗</div>
+          </a>
+          <a href="https://beinternetawesome.withgoogle.com/es" target="_blank" class="res-link">
+            <div class="res-icon" style="background:#fff0e0;">🌐</div>
+            <div class="res-text">
+              <div class="res-title">Be Internet Awesome — Google (navegación segura)</div>
+              <div class="res-type">Recurso interactivo</div>
+            </div>
+            <div class="res-arrow">↗</div>
+          </a>
+          <a href="https://www.digcitcommit.org/" target="_blank" class="res-link">
+            <div class="res-icon" style="background:#e8ffe0;">🎮</div>
+            <div class="res-text">
+              <div class="res-title">Escape Room Digital — DigCitCommit</div>
+              <div class="res-type">Actividad lúdica</div>
+            </div>
+            <div class="res-arrow">↗</div>
+          </a>
+        </div>
+
+        <h4>Ejemplo de Aplicación</h4>
+        <div class="example-box" style="border-left-color: #d45a2a; background: linear-gradient(135deg,#fff8f5,#fdf0e8);">
+          <div class="ex-label" style="color:#d45a2a;">Caso práctico</div>
+          <p>Un estudiante que publica información falsa sobre un compañero para dañar su reputación incurre en cyberbullying y desinformación. Aplicar la ciudadanía digital supone verificar la información antes de compartirla, respetar la privacidad ajena y denunciar contenidos que promuevan el odio o la violencia.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SUBTEMA 4 -->
+  <section class="topic-section" id="t4">
+    <div class="topic-section-inner">
+      <div class="ts-header" style="background:linear-gradient(135deg,#f6f0fc,#f0e8fa);">
+        <div class="ts-icon" style="background:#8a4ab7;color:#fff;font-size:1.4rem;">🤝</div>
+        <div>
+          <h3>Responsabilidad Social y Compromiso Comunitario</h3>
+          <div class="ts-sub">Subtema 4 · Módulo 3</div>
+        </div>
+      </div>
+      <div class="ts-body">
+        <h4>Investigación Documental</h4>
+        <p><strong>Carroll (1991)</strong> propone un modelo piramidal en el que la responsabilidad social se compone de cuatro dimensiones: económica (ser rentable), legal (cumplir la ley), ética (ser justo y correcto) y filantrópica (contribuir a la comunidad). Estas dimensiones deben integrarse de manera coherente en el actuar cotidiano.</p>
+        <p><strong>Jonas (1979)</strong> desarrolla el principio de responsabilidad como una ética orientada al futuro: los seres humanos deben actuar de modo que las consecuencias de sus acciones sean compatibles con la permanencia de una vida genuinamente humana en la Tierra, especialmente relevante ante la crisis ambiental.</p>
+        <p>La <strong>CEPAL (2020)</strong> advierte que América Latina enfrenta retos de desigualdad y exclusión que requieren la participación activa de ciudadanos comprometidos. El compromiso comunitario es un componente esencial de la ciudadanía activa y la cohesión social.</p>
+
+        <h4>Recursos Complementarios</h4>
+        <div class="resources">
+          <a href="https://www.youtube.com/watch?v=VKMqJvBNb4s" target="_blank" class="res-link">
+            <div class="res-icon" style="background:#ffe0e0;">▶️</div>
+            <div class="res-text">
+              <div class="res-title">¿Qué es la Responsabilidad Social? — UNISON</div>
+              <div class="res-type">Video · YouTube</div>
+            </div>
+            <div class="res-arrow">↗</div>
+          </a>
+          <a href="https://www.cemefi.org/esr" target="_blank" class="res-link">
+            <div class="res-icon" style="background:#f5e8ff;">📄</div>
+            <div class="res-text">
+              <div class="res-title">RSE y Compromiso Social — CEMEFI México</div>
+              <div class="res-type">Artículo · Organización civil</div>
+            </div>
+            <div class="res-arrow">↗</div>
+          </a>
+          <a href="https://www.mentimeter.com/" target="_blank" class="res-link">
+            <div class="res-icon" style="background:#e8ffe0;">🎮</div>
+            <div class="res-text">
+              <div class="res-title">Simulación de Proyecto Comunitario — Mentimeter</div>
+              <div class="res-type">Actividad lúdica interactiva</div>
+            </div>
+            <div class="res-arrow">↗</div>
+          </a>
+        </div>
+
+        <h4>Ejemplo de Aplicación</h4>
+        <div class="example-box" style="border-left-color: #8a4ab7; background: linear-gradient(135deg,#faf5ff,#f5eeff);">
+          <div class="ex-label" style="color:#8a4ab7;">Caso práctico</div>
+          <p>Una empresa farmacéutica que dona medicamentos a comunidades rurales ejerce su responsabilidad social filantrópica. Sin embargo, la verdadera RSE implica también modificar prácticas de precios para hacerlos accesibles, abarcando las cuatro dimensiones de la pirámide de Carroll.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SUBTEMA 5 -->
+  <section class="topic-section" id="t5">
+    <div class="topic-section-inner">
+      <div class="ts-header" style="background:linear-gradient(135deg,#fdf0f6,#fae8f3);">
+        <div class="ts-icon" style="background:#c44b7a;color:#fff;font-size:1.4rem;">🌍</div>
+        <div>
+          <h3>Tolerancia, Respeto a la Diversidad e Inclusión</h3>
+          <div class="ts-sub">Subtema 5 · Módulo 3</div>
+        </div>
+      </div>
+      <div class="ts-body">
+        <h4>Investigación Documental</h4>
+        <p><strong>Walzer (1997)</strong> distingue entre una tolerancia pasiva (simple aceptación del diferente) y una tolerancia activa (reconocimiento genuino del valor de la diferencia). Esta segunda forma es la que verdaderamente enriquece la convivencia social y profesional, transformando la diversidad en una fortaleza colectiva.</p>
+        <p><strong>Kymlicka (1996)</strong> argumenta que las sociedades multiculturales requieren el reconocimiento explícito y el apoyo institucional a las minorías culturales, lingüísticas y de identidad. En el ámbito laboral, esto se traduce en políticas de diversidad e inclusión que garanticen igualdad de condiciones y valoración de cada persona en su singularidad.</p>
+        <p>La <strong>OIT (2019)</strong> ha documentado que los equipos de trabajo diversos y con culturas de inclusión son más innovadores, resilientes y productivos. El respeto a la diversidad es tanto un imperativo ético como un factor de ventaja competitiva y bienestar organizacional.</p>
+
+        <h4>Recursos Complementarios</h4>
+        <div class="resources">
+          <a href="https://www.youtube.com/watch?v=_d6ATIcjOOs" target="_blank" class="res-link">
+            <div class="res-icon" style="background:#ffe0e0;">▶️</div>
+            <div class="res-text">
+              <div class="res-title">Diversidad e Inclusión en el Trabajo — TED en Español</div>
+              <div class="res-type">Video · YouTube</div>
+            </div>
+            <div class="res-arrow">↗</div>
+          </a>
+          <a href="https://implicit.harvard.edu/implicit/spain/" target="_blank" class="res-link">
+            <div class="res-icon" style="background:#ffe8f0;">🧪</div>
+            <div class="res-text">
+              <div class="res-title">Test de Sesgos Implícitos — Harvard University (IAT)</div>
+              <div class="res-type">Recurso interactivo · Harvard</div>
+            </div>
+            <div class="res-arrow">↗</div>
+          </a>
+          <a href="https://www.edutopia.org/" target="_blank" class="res-link">
+            <div class="res-icon" style="background:#e8ffe0;">🎮</div>
+            <div class="res-text">
+              <div class="res-title">Actividades de Diversidad en el Aula — Edutopia</div>
+              <div class="res-type">Actividad lúdica · Juego de roles</div>
+            </div>
+            <div class="res-arrow">↗</div>
+          </a>
+        </div>
+
+        <h4>Ejemplo de Aplicación</h4>
+        <div class="example-box" style="border-left-color: #c44b7a; background: linear-gradient(135deg,#fdf5f8,#fae8f3);">
+          <div class="ex-label" style="color:#c44b7a;">Caso práctico</div>
+          <p>En un equipo de trabajo donde una persona con discapacidad auditiva es ignorada durante las reuniones por no contar con un intérprete, se vulnera el principio de inclusión. Aplicar este subtema significa adaptar los procesos de comunicación para garantizar la participación plena y equitativa de todos los miembros.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- JUSTIFICACIÓN -->
+  <section id="justificacion">
+    <div class="section-header">
+      <div class="section-label">Argumentación</div>
+      <h2>¿Por qué estos cinco subtemas?</h2>
+      <p>Justificación argumentada de la selección en función del aprendizaje significativo.</p>
+    </div>
+    <div class="justif-grid">
+      <div class="justif-card">
+        <div class="j-num" style="color:#2a7fd4;">01</div>
+        <h4>Ética Personal y Profesional</h4>
+        <p>Constituye el núcleo de la asignatura. Sin comprensión sólida de la ética, ningún otro tema puede abordarse con profundidad. Permite al estudiante desarrollar una conciencia moral aplicable a su contexto laboral.</p>
+      </div>
+      <div class="justif-card">
+        <div class="j-num" style="color:#0f9e75;">02</div>
+        <h4>Derechos Humanos y Dignidad</h4>
+        <p>Representan el marco normativo universal del que derivan todas las obligaciones éticas ciudadanas. Comprender sus fundamentos permite al estudiante identificar vulneraciones y comprometerse con su defensa activa.</p>
+      </div>
+      <div class="justif-card">
+        <div class="j-num" style="color:#d45a2a;">03</div>
+        <h4>Ciudadanía Digital</h4>
+        <p>Una parte significativa de la vida social y profesional transcurre en entornos digitales. Este subtema dota al estudiante de herramientas para navegar responsablemente y prevenir conductas dañinas en el ecosistema digital.</p>
+      </div>
+      <div class="justif-card">
+        <div class="j-num" style="color:#8a4ab7;">04</div>
+        <h4>Responsabilidad Social</h4>
+        <p>La ética no se limita al ámbito individual. Todo ciudadano y profesional tiene responsabilidad hacia su comunidad. Este subtema amplía la mirada más allá de los intereses inmediatos hacia el bien común como imperativo moral.</p>
+      </div>
+      <div class="justif-card">
+        <div class="j-num" style="color:#c44b7a;">05</div>
+        <h4>Diversidad e Inclusión</h4>
+        <p>México y el mundo son sociedades plurales. La capacidad de convivir respetuosamente con quienes son diferentes es una competencia ética y ciudadana fundamental para entornos multiculturales e inclusivos.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- CONCLUSIONES -->
+  <section id="conclusiones">
+    <div class="section-header">
+      <div class="section-label">Cierre académico</div>
+      <h2>Conclusiones de Aprendizaje</h2>
+    </div>
+    <div class="conclusions-section">
+      <h3>Lo que el Módulo 3 nos enseña</h3>
+      <div class="conclusion-list">
+        <div class="concl-item">
+          <div class="concl-dot"></div>
+          <p>Comprender la ética personal y profesional como una <strong style="color:#7dd3b8;">disposición interior</strong> —y no solo como un conjunto de reglas externas— transforma la manera en que se toman decisiones cotidianas. La virtud de la integridad cobra un nuevo significado cuando se entiende que actuar éticamente no depende de la presencia de un supervisor, sino de una convicción genuina sobre lo correcto.</p>
+        </div>
+        <div class="concl-item">
+          <div class="concl-dot"></div>
+          <p>El acercamiento a los derechos humanos y la dignidad de la persona permitió reconocer que existen marcos normativos universales que protegen a todos los seres humanos, y que <strong style="color:#7dd3b8;">conocerlos es el primer paso para defenderlos</strong>. La ignorancia de los derechos propios y ajenos es, en sí misma, un factor de vulnerabilidad social.</p>
+        </div>
+        <div class="concl-item">
+          <div class="concl-dot"></div>
+          <p>El subtema de ciudadanía digital resultó especialmente revelador en un contexto donde las interacciones digitales son omnipresentes. Identificar conductas de riesgo como la desinformación, el ciberacoso o la exposición irresponsable de datos personales es una <strong style="color:#7dd3b8;">competencia indispensable</strong> en el mundo actual.</p>
+        </div>
+        <div class="concl-item">
+          <div class="concl-dot"></div>
+          <p>La responsabilidad social y el compromiso comunitario ampliaron la perspectiva ética más allá del yo individual: la formación profesional adquiere pleno sentido cuando se orienta hacia la <strong style="color:#7dd3b8;">contribución al bienestar colectivo</strong>. Cada decisión profesional tiene impacto en otros, y asumir esa responsabilidad es señal de madurez ética.</p>
+        </div>
+        <div class="concl-item">
+          <div class="concl-dot"></div>
+          <p>El tema de tolerancia, diversidad e inclusión reafirmó que la convivencia respetuosa con la diferencia no es una concesión, sino un <strong style="color:#7dd3b8;">enriquecimiento mutuo</strong>. Trabajar en entornos diversos, si se hace con apertura genuina, potencia la creatividad, la empatía y la cohesión del equipo.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- REFLEXIÓN -->
+  <section id="reflexion">
+    <div class="section-header">
+      <div class="section-label">Impacto personal</div>
+      <h2>Reflexión sobre mi Actuar Ético</h2>
+    </div>
+    <div class="reflection-section">
+      <h3>💡 ¿Cómo cambia esta asignatura mi vida profesional y personal?</h3>
+      <p>Los contenidos del Módulo 3 han tenido un impacto concreto y profundo en mi manera de comprender mi rol como ciudadano y como profesional. Antes de este curso, muchos de estos temas existían como nociones abstractas; hoy se presentan como marcos de acción precisos y aplicables.</p>
+      <p>En el ámbito profesional, el aprendizaje sobre ética profesional y responsabilidad social me ha llevado a cuestionar prácticas que antes consideraba normales o inevitables. ¿Actúo con integridad cuando nadie me observa? ¿Las decisiones de mi organización respetan los derechos de todas las personas involucradas? ¿Contribuyo activamente a un ambiente laboral inclusivo? Estas preguntas ya no son retóricas: son guías de acción.</p>
+      <p>En el plano personal, el estudio de la ciudadanía digital me ha hecho más consciente de mis propias prácticas en redes sociales y plataformas digitales. He reconocido la importancia de verificar la información antes de compartirla, de proteger mi privacidad y la de los demás, y de contribuir a espacios digitales más saludables y respetuosos.</p>
+      <p>El tema de diversidad e inclusión ha transformado mi mirada hacia las personas que me rodean. Reconocer mis propios sesgos —algunos de ellos inconscientes— es el primer paso para relacionarme con los demás desde un lugar de respeto genuino y no solo de tolerancia superficial.</p>
+      <p>En definitiva, esta asignatura no solo me ha dotado de conocimientos teóricos, sino que ha activado un proceso de autoexamen y compromiso ético que considero permanente. Actuar éticamente no es un estado que se alcanza, sino un ejercicio continuo de reflexión, decisión y acción responsable.</p>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- REFERENCIAS -->
+  <section id="referencias">
+    <div class="section-header">
+      <div class="section-label">Fuentes</div>
+      <h2>Referencias Bibliográficas</h2>
+      <p>Formato APA 7.ª edición</p>
+    </div>
+    <div class="refs-section">
+      <div class="ref-item">Carroll, A. B. (1991). The pyramid of corporate social responsibility: Toward the moral management of organizational stakeholders. <em>Business Horizons, 34</em>(4), 39–48. https://doi.org/10.1016/0007-6813(91)90005-G</div>
+      <div class="ref-item">Castells, M. (2009). <em>Comunicación y poder.</em> Alianza Editorial.</div>
+      <div class="ref-item">CEPAL. (2020). <em>Panorama social de América Latina 2020.</em> Naciones Unidas. https://repositorio.cepal.org/handle/11362/46687</div>
+      <div class="ref-item">Comisión Europea. (2018). <em>Alfabetización mediática en la era digital.</em> Oficina de Publicaciones de la UE.</div>
+      <div class="ref-item">Camps, V. (2011). <em>El gobierno de las emociones.</em> Herder Editorial.</div>
+      <div class="ref-item">Cortina, A. (2013). <em>¿Para qué sirve realmente la ética?</em> Paidós.</div>
+      <div class="ref-item">Jonas, H. (1979). <em>El principio de responsabilidad: Ensayo de una ética para la civilización tecnológica.</em> Herder Editorial.</div>
+      <div class="ref-item">Kymlicka, W. (1996). <em>Ciudadanía multicultural: Una teoría liberal de los derechos de las minorías.</em> Paidós.</div>
+      <div class="ref-item">Nikken, P. (1994). El concepto de derechos humanos. En IIDH (Ed.), <em>Estudios básicos de derechos humanos</em> (Vol. I). IIDH.</div>
+      <div class="ref-item">OIT. (2019). <em>Diversidad e inclusión en el trabajo: Una guía para empleadores.</em> Organización Internacional del Trabajo.</div>
+      <div class="ref-item">ONU. (1948). <em>Declaración Universal de los Derechos Humanos.</em> Naciones Unidas. https://www.un.org/es/about-us/universal-declaration-of-human-rights</div>
+      <div class="ref-item">Peces-Barba, G. (2004). <em>Lecciones de derechos fundamentales.</em> Dykinson.</div>
+      <div class="ref-item">Ribble, M. (2011). <em>Digital citizenship in schools</em> (2.ª ed.). International Society for Technology in Education.</div>
+      <div class="ref-item">UNESCO. (2019). <em>Educación para el desarrollo sostenible: Aprender a transformar el mundo.</em> UNESCO.</div>
+      <div class="ref-item">Walzer, M. (1997). <em>On toleration.</em> Yale University Press.</div>
+    </div>
+  </section>
+
+</div>
+</main>
+
+<footer>
+  <p>Blog Académico · <span>Ética y Ciudadanía — Módulo 3</span> · Evidencia 3 · 2025</p>
+</footer>
+
+</body>
+</html>
